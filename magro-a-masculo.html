@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>De Magro a Másculo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #F5EFE6;
+      --dark:    #EDE4D8;
+      --card:    #E2D8CB;
+      --gold:    #8A6A3A;
+      --gold-lt: #A07D48;
+      --white:   #2C2010;
+      --muted:   #7A6A58;
+      --radius:  6px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 24px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 0%, rgba(138,106,58,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 30% at 50% 100%, rgba(138,106,58,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(56px, 14vw, 120px);
+      line-height: 0.92;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 .line-thin {
+      display: block;
+      color: var(--muted);
+      font-size: clamp(36px, 8vw, 72px);
+      font-weight: 400;
+      letter-spacing: 0.05em;
+    }
+
+    .hero h1 .line-bold {
+      display: block;
+      color: var(--white);
+    }
+
+    .hero h1 .line-gold {
+      display: block;
+      color: var(--gold);
+    }
+
+    .hero-arrow {
+      margin: 20px 0 0;
+      font-size: 28px;
+      color: var(--gold);
+      opacity: 0.7;
+    }
+
+    .hero-sub {
+      margin-top: 36px;
+      font-size: 17px;
+      color: #6A5A48;
+      max-width: 480px;
+      line-height: 1.65;
+    }
+
+    .hero-sub strong {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      margin-top: 44px;
+      padding: 18px 48px;
+      background: #1A1008;
+      color: #F5EFE6;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 20px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: var(--radius);
+      transition: background 0.2s, transform 0.15s;
+    }
+    .cta-btn:hover { background: #3A2810; transform: translateY(-2px); }
+
+    .hero-note {
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ── PROOF STRIP ── */
+    .proof-strip {
+      border-top: 1px solid #D4C8B8;
+      border-bottom: 1px solid #D4C8B8;
+      padding: 32px 24px;
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      flex-wrap: wrap;
+    }
+
+    .proof-item {
+      flex: 1 1 160px;
+      max-width: 220px;
+      text-align: center;
+      padding: 20px 16px;
+      border-right: 1px solid #D4C8B8;
+    }
+    .proof-item:last-child { border-right: none; }
+
+    .proof-item .num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 42px;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .proof-item .label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── PROBLEM / PAIN ── */
+    .section {
+      padding: 80px 24px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .section-tag {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .section h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(32px, 6vw, 52px);
+      line-height: 1.05;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .section p {
+      font-size: 16px;
+      color: #5A4A3A;
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+
+    .section p strong { color: var(--white); }
+
+    /* ── PAIN LIST ── */
+    .pain-list {
+      list-style: none;
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pain-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      font-size: 15px;
+      color: #5A4A3A;
+      padding: 16px 20px;
+      background: var(--card);
+      border-radius: var(--radius);
+      border-left: 3px solid #C0B4A4;
+    }
+
+    .pain-list li .icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+
+    /* ── SOLUTION ── */
+    .solution-section {
+      padding: 80px 24px;
+      background: var(--dark);
+    }
+
+    .solution-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .solution-inner h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(32px, 6vw, 52px);
+      text-transform: uppercase;
+      line-height: 1.05;
+      margin-bottom: 24px;
+    }
+
+    .solution-inner h2 span { color: var(--gold); }
+
+    .pillars {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .pillar {
+      background: var(--black);
+      border: 1px solid #CFC4B4;
+      border-radius: var(--radius);
+      padding: 28px 24px;
+    }
+
+    .pillar .pillar-icon { font-size: 28px; margin-bottom: 14px; }
+
+    .pillar h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
+    }
+
+    .pillar p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    /* ── TESTIMONIALS ── */
+    .testi-section {
+      padding: 80px 24px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .testi-grid {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .testi-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      border-top: 2px solid var(--gold);
+    }
+
+    .testi-card p {
+      font-size: 15px;
+      color: #5A4A3A;
+      line-height: 1.65;
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    .testi-author {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+
+    .testi-role {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ── FINAL CTA ── */
+    .final-cta {
+      padding: 100px 24px;
+      text-align: center;
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final-cta::before {
+      content: '';
+      position: absolute;
+      bottom: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 300px;
+      background: radial-gradient(ellipse, rgba(138,106,58,0.10) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .final-cta h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(36px, 8vw, 70px);
+      text-transform: uppercase;
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .final-cta h2 span { color: var(--gold); }
+
+    .final-cta p {
+      max-width: 480px;
+      margin: 0 auto;
+      font-size: 16px;
+      color: #6A5A48;
+    }
+
+    .final-cta .cta-btn { margin-top: 40px; padding: 20px 60px; font-size: 22px; }
+
+    .guarantee {
+      margin-top: 28px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .guarantee span { font-size: 18px; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 28px 24px;
+      text-align: center;
+      font-size: 12px;
+      color: #444;
+      border-top: 1px solid #D4C8B8;
+    }
+
+    /* ── SCROLL ANIMATION ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 600px) {
+      .proof-item { border-right: none; border-bottom: 1px solid #D4C8B8; }
+      .proof-item:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <p class="hero-eyebrow">O método que ninguém te mostrou</p>
+    <h1>
+      <span class="line-thin">De Magro</span>
+      <span class="hero-arrow">↓</span>
+      <span class="line-gold">A Másculo</span>
+    </h1>
+    <p class="hero-sub">
+      Chega de treinar há meses <strong>sem ver resultado nenhum no espelho.</strong>
+      Existe um método direto ao ponto pra homens magros ganharem massa e presença física de verdade.
+    </p>
+    <a href="https://pay.cakto.com.br/38eks7u_918020" class="cta-btn">Quero Mudar Agora</a>
+    <p class="hero-note">Acesso imediato · Resultado em semanas</p>
+  </section>
+
+  <!-- ── PROOF STRIP ── -->
+  <div class="proof-strip reveal">
+    <div class="proof-item">
+      <div class="num">+4.800</div>
+      <div class="label">Alunos Transformados</div>
+    </div>
+    <div class="proof-item">
+      <div class="num">12 sem</div>
+      <div class="label">Para Resultados Reais</div>
+    </div>
+    <div class="proof-item">
+      <div class="num">97%</div>
+      <div class="label">Aprovação dos Alunos</div>
+    </div>
+    <div class="proof-item">
+      <div class="num">0</div>
+      <div class="label">Suplementos Obrigatórios</div>
+    </div>
+  </div>
+
+  <!-- ── PROBLEM ── -->
+  <section class="section reveal">
+    <p class="section-tag">O Problema Real</p>
+    <h2>Você treina,<br />mas ninguém percebe</h2>
+    <p>
+      Homens magros têm um problema específico: <strong>o corpo não responde como deveria</strong>
+      aos treinos genéricos da internet. Você segue planilha de youtuber, come frango com arroz,
+      mas no espelho… nada muda.
+    </p>
+    <p>Não é falta de dedicação. É falta de método certo pra sua realidade.</p>
+
+    <ul class="pain-list">
+      <li>
+        <span class="icon">😤</span>
+        Meses de treino sem ver volume real nos ombros, peito e braços
+      </li>
+      <li>
+        <span class="icon">🍽️</span>
+        Come bastante mas não ganha peso — parece que o corpo "não aceita" o ganho
+      </li>
+      <li>
+        <span class="icon">👔</span>
+        Roupas continuam largas, sem preencher onde deveria
+      </li>
+      <li>
+        <span class="icon">🔁</span>
+        Já tentou vários treinos e dietas, mas nada é específico pra quem é magro
+      </li>
+    </ul>
+  </section>
+
+  <!-- ── SOLUTION ── -->
+  <div class="solution-section reveal">
+    <div class="solution-inner">
+      <p class="section-tag">A Solução</p>
+      <h2>Um método feito<br /><span>pra quem é magro</span></h2>
+      <p style="color:#BBBBBB; font-size:16px; line-height:1.75;">
+        De Magro a Másculo é um sistema completo que combina treino, alimentação e rotina
+        de forma <strong style="color:#F5F5F5">100% adaptada ao biotipo ectomorfo</strong> —
+        aquele cara que sempre foi "fininho" e achava que não tinha jeito.
+      </p>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-icon">🏋️</div>
+          <h3>Treino Específico</h3>
+          <p>Protocolo de hipertrofia feito para metabolismo acelerado. Sem desperdício de energia.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🥩</div>
+          <h3>Alimentação Real</h3>
+          <p>Aprenda a comer pra crescer sem passar horas na cozinha ou gastar fortunas em suplemento.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">📅</div>
+          <h3>Plano Semana a Semana</h3>
+          <p>Sabe exatamente o que fazer em cada dia. Sem dúvida, sem improviso.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TESTIMONIALS ── -->
+  <section class="testi-section reveal">
+    <p class="section-tag">Quem já mudou</p>
+    <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(32px,6vw,52px);text-transform:uppercase;line-height:1.05">
+      Resultados reais.<br />Sem enrolação.
+    </h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <p>"Em 3 meses eu finalmente preenchi minha camisa. Parece óbvio, mas pra mim foi a primeira vez na vida."</p>
+        <div class="testi-author">Rafael M.</div>
+        <div class="testi-role">Era 63 kg — hoje está em 78 kg</div>
+      </div>
+      <div class="testi-card">
+        <p>"Tentei tudo que achei na internet. Esse método é diferente porque é feito pra quem é magro mesmo."</p>
+        <div class="testi-author">Lucas P.</div>
+        <div class="testi-role">+11 kg de massa em 16 semanas</div>
+      </div>
+      <div class="testi-card">
+        <p>"Minha namorada falou que eu parecia outro. Melhor elogio que já recebi na academia."</p>
+        <div class="testi-author">Gabriel T.</div>
+        <div class="testi-role">Começou sem experiência nenhuma</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FINAL CTA ── -->
+  <section class="final-cta reveal">
+    <h2>Chega de esperar<br /><span>começar agora</span></h2>
+    <p>
+      Cada semana que passa sem o método certo é uma semana a menos de resultado.
+      Você está a um clique de mudar isso.
+    </p>
+    <a href="https://pay.cakto.com.br/38eks7u_918020" class="cta-btn">Quero Acesso Agora</a>
+    <p class="guarantee">
+      <span>🔒</span> Compra segura · Garantia de satisfação
+    </p>
+  </section>
+
+  <footer>
+    © 2026 De Magro a Másculo · Todos os direitos reservados
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
